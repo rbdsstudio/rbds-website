@@ -6,6 +6,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Reveal from "../components/Reveal";
 import MobileBar from "../components/MobileBar";
+import FloatingContact from "../components/FloatingContact";
 import Tilt from "../components/Tilt";
 import { JsonLd } from "../components/Blocks";
 import { site, services, liveStudioSocial } from "../data/site";
@@ -28,7 +29,7 @@ export const metadata = {
   ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } } : {}),
 };
 
-export const viewport = { width: "device-width", initialScale: 1, themeColor: "#0B1120" };
+export const viewport = { width: "device-width", initialScale: 1, themeColor: [{ media: "(prefers-color-scheme: light)", color: "#ffffff" }, { media: "(prefers-color-scheme: dark)", color: "#0B1120" }] };
 
 const orgLd = {
   "@context": "https://schema.org",
@@ -61,7 +62,10 @@ const orgLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}` }} />
+      </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <JsonLd data={orgLd} />
@@ -70,6 +74,7 @@ export default function RootLayout({ children }) {
         <Footer />
         <Reveal />
         <MobileBar />
+        <FloatingContact />
         <Tilt />
         {gaId && (
           <>

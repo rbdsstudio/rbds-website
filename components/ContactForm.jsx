@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { services, site, budgets as budgetOptions } from "../data/site";
 import Icon from "./Icon";
 
-const empty = { name: "", email: "", phone: "", org: "", service: "", budget: "", timeline: "", website: "", details: "", consent: false, company: "" };
+const empty = { name: "", email: "", phone: "", org: "", service: "", budget: "", timeline: "", country: "India", contactVia: "Email", website: "", details: "", consent: false, company: "" };
 
 function validate(v) {
   const e = {};
@@ -23,6 +23,7 @@ export default function ContactForm() {
   const [errors, setErrors] = useState({});
   const [state, setState] = useState("idle");
   const startedAt = useRef(Date.now());
+  const source = useRef("");
   const form = useRef(null);
   const router = useRouter();
 
@@ -32,6 +33,13 @@ export default function ContactForm() {
     const budget = q.get("budget");
     const industry = q.get("industry");
     const note = q.get("note");
+    // Lead source: UTM tags from this visit, else the first site that sent the visitor here.
+    try {
+      const utm = ["utm_source", "utm_medium", "utm_campaign"].map((k) => q.get(k)).filter(Boolean).join(" / ");
+      if (utm) sessionStorage.setItem("lead_source", utm);
+      else if (!sessionStorage.getItem("lead_source") && document.referrer && !document.referrer.startsWith(window.location.origin)) sessionStorage.setItem("lead_source", new URL(document.referrer).hostname);
+      source.current = sessionStorage.getItem("lead_source") || "Direct / unknown";
+    } catch { source.current = "Unknown"; }
     setValues((v) => ({
       ...v,
       service: match ? match.title : v.service,
@@ -53,7 +61,7 @@ export default function ContactForm() {
     const first = Object.keys(found)[0];
     if (first) { form.current.elements[first].focus(); return; }
     setState("sending");
-    const extra = [values.phone && `Phone/WhatsApp: ${values.phone}`, values.org && `Company: ${values.org}`, values.budget && `Budget: ${values.budget}`, values.timeline && `Timeline: ${values.timeline}`, values.website && `Current website: ${values.website}`].filter(Boolean).join("\n");
+    const extra = [values.phone && `Phone/WhatsApp: ${values.phone}`, values.org && `Company: ${values.org}`, values.budget && `Budget: ${values.budget}`, values.timeline && `Timeline: ${values.timeline}`, values.country && `Country: ${values.country}`, values.contactVia && `Preferred contact: ${values.contactVia}`, values.website && `Current website: ${values.website}`].filter(Boolean).join("\n");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -61,7 +69,7 @@ export default function ContactForm() {
         body: JSON.stringify({
           name: values.name, email: values.email, service: values.service,
           details: extra ? `${extra}\n\n${values.details}` : values.details,
-          company: values.company, startedAt: startedAt.current,
+          company: values.company, startedAt: startedAt.current, source: source.current,
         }),
       });
       if (!res.ok) throw new Error("failed");
@@ -116,6 +124,16 @@ export default function ContactForm() {
       </div>
       <div className="field"><label htmlFor="website">Current website <span className="opt">(optional)</span></label><input {...field("website")} type="url" inputMode="url" autoComplete="url" placeholder="example.com" />{err("website")}</div>
       </div>
+      <div className="form-row">
+      <div className="field"><label htmlFor="country">Country</label><input {...field("country")} autoComplete="country-name" /></div>
+      <div className="field">
+        <label htmlFor="contactVia">Preferred contact method</label>
+        <select {...field("contactVia")}>
+          {["Email", "Phone call", "WhatsApp", "Video call"].map((c) => <option key={c}>{c}</option>)}
+        </select>
+        {(values.contactVia === "Phone call" || values.contactVia === "WhatsApp") && !values.phone.trim() && <p className="field-hint">Add your phone number above so I can reach you.</p>}
+      </div>
+      </div>
       <div className="field"><label htmlFor="details">Project description <span aria-hidden="true">*</span></label><textarea {...field("details")} rows={5} placeholder="What does your business do, and what would you like to improve?" required />{err("details")}</div>
       <div className="field field-check">
         <label className="check"><input type="checkbox" id="consent" name="consent" checked={values.consent} onChange={change} aria-invalid={errors.consent ? true : undefined} aria-describedby={errors.consent ? "consent-error" : undefined} /> <span>I agree that RB Digital Studio may use these details to reply to my enquiry, as described in the <a href="/privacy">Privacy Policy</a>. <span aria-hidden="true">*</span></span></label>
@@ -125,7 +143,7 @@ export default function ContactForm() {
       <button className="btn btn-primary btn-lg btn-block" type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : <>Send enquiry <Icon name="arrow" size={18} /></>}</button>
       <div role="status" aria-live="polite" className="form-status">
         {state === "failed" && (
-          <p className="form-fallback">Sorry, the form couldn't send right now — your details are safe. <a href={`mailto:${site.email}?subject=${encodeURIComponent("Project enquiry: " + (values.service || "Website"))}&body=${encodeURIComponent(`Name: ${values.name}\nEmail: ${values.email}\nPhone: ${values.phone}\nCompany: ${values.org}\nBudget: ${values.budget}\nTimeline: ${values.timeline}\nWebsite: ${values.website}\n\n${values.details}`)}`}>Click here to send it by email instead</a>.</p>
+          <p className="form-fallback">Sorry, the form couldn't send right now — your details are safe. <a href={`mailto:${site.email}?subject=${encodeURIComponent("Project enquiry: " + (values.service || "Website"))}&body=${encodeURIComponent(`Name: ${values.name}\nEmail: ${values.email}\nPhone: ${values.phone}\nCompany: ${values.org}\nBudget: ${values.budget}\nTimeline: ${values.timeline}\nCountry: ${values.country}\nPreferred contact: ${values.contactVia}\nWebsite: ${values.website}\n\n${values.details}`)}`}>Click here to send it by email instead</a>.</p>
         )}
       </div>
       <p className="form-note">Your details are used only to reply to your enquiry. See the <a href="/privacy">Privacy Policy</a>.</p>

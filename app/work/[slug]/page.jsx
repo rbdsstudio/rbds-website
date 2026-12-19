@@ -3,6 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import Icon from "../../../components/Icon";
 import AutoVideo from "../../../components/AutoVideo";
+import ShareButtons from "../../../components/ShareButtons";
 import { PageHero, ProjectCard, Cta, CheckList, SectionHead, JsonLd } from "../../../components/Blocks";
 import { site, projects } from "../../../data/site";
 
@@ -28,6 +29,7 @@ export default async function Case({ params }) {
           {p.links.live && <a className="btn btn-primary" href={p.links.live} target="_blank" rel="noopener noreferrer">Visit live site <Icon name="external" size={16} /></a>}
           {p.links.github && <a className="btn btn-ghost" href={p.links.github} target="_blank" rel="noopener noreferrer"><Icon name="github" size={16} /> View code</a>}
         </div>
+        <ShareButtons url={`${site.url}/work/${p.slug}`} title={p.title} />
       </PageHero>
       <section className="sec" style={{ paddingTop: 0 }}>
         <div className="container">

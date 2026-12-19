@@ -10,7 +10,7 @@ export default function Footer() {
     <footer className="ftr">
       <div className="container ftr-top">
         <div className="ftr-brand">
-          <Link href="/" className="ftr-logo" aria-label={`${site.brand} — home`}><Image src="/brand/rbds-logo-full-dark.png" alt={`${site.brand} — ${site.tagline}`} width={636} height={374} sizes="220px" /></Link>
+          <Link href="/" className="ftr-logo" aria-label={`${site.brand} — home`}><Image className="logo-wm-main" src="/brand/rbds-logo-full-dark.png" alt={`${site.brand} — ${site.tagline}`} width={636} height={374} sizes="220px" /><Image className="logo-wm-alt" src="/brand/rbds-logo-full-light.png" alt="" width={636} height={374} sizes="220px" /></Link>
           <p>{site.positioning} Founded by {site.founder} in {site.location}, working with businesses across India.</p>
           <p className="ftr-areas">Serving Bhubaneswar, Cuttack, Puri, Odisha and clients across India — online.</p>
           {liveStudioSocial.length > 0 && (
