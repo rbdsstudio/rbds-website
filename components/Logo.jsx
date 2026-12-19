@@ -8,7 +8,8 @@ export default function Logo({ tone = "dark", className = "" }) {
   const src = tone === "light" ? "/brand/rbds-wordmark-light.png" : "/brand/rbds-wordmark-dark.png";
   return (
     <Link href="/" className={`logo logo-${tone} ${className}`} aria-label={`${site.brand} — home`}>
-      <Image src={src} alt="" width={756} height={214} className="logo-wm" priority={tone === "dark"} />
+      <Image src={src} alt="" width={756} height={214} className="logo-wm logo-wm-main" priority={tone === "dark"} />
+      {tone === "dark" && <Image src="/brand/rbds-wordmark-light.png" alt="" width={756} height={214} className="logo-wm logo-wm-alt" />}
       <span className="logo-name" aria-hidden="true">RB Digital Studio</span>
     </Link>
   );

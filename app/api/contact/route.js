@@ -53,7 +53,8 @@ export async function POST(request) {
   const ip = (request.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim();
   if (limited(ip)) return NextResponse.json({ error: "Too many messages. Try again in 10 minutes." }, { status: 429 });
 
-  const message = { name: clean(body.name, 100), email: clean(body.email, 200), service: clean(body.service, 100), details: clean(body.details, 5000) };
+  const src = clean(body.source, 200);
+  const message = { name: clean(body.name, 100), email: clean(body.email, 200), service: clean(body.service, 100), details: clean(body.details, 5000) + (src ? `\n\nLead source: ${src}` : "") };
   if (!message.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(message.email) || !message.service || message.details.length < 10) {
     return NextResponse.json({ error: "Check the form and try again." }, { status: 400 });
   }

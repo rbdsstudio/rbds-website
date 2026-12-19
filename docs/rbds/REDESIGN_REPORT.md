@@ -127,3 +127,16 @@ No new dependencies. No env vars changed.
 3. Send verified social URLs when the profiles are live.
 4. Hours/response time in `site.js` are still marked DUMMY — confirm real values.
 5. Approve push to GitHub (preview) and, later, production.
+
+## Update — 19 Dec 2026: agency-prompt gap fixes
+
+Checked the site against the full agency-website brief. Most of it was already in place. Added:
+
+- **Light/dark theme toggle** in the header. Light stays the default, the visitor's choice is saved, and there's no flash on reload (`components/ThemeToggle.jsx`, dark tokens at the end of `app/globals.css`). Logo and footer logo swap to the white versions in dark mode.
+- **Enquiry form:** new *Country* and *Preferred contact method* fields. There's a hint to add a phone number when Call or WhatsApp is chosen.
+- **Lead-source tracking:** UTM tags, or else the referring site, are attached to every enquiry as "Lead source: …" (no cookies, sessionStorage only).
+- **Floating contact button** on desktop after scrolling. It opens WhatsApp when `site.whatsapp` is set in `data/site.js`, otherwise "Start a project". Phones keep the existing bottom bar.
+- **Share buttons** on every case study (native share, WhatsApp, LinkedIn, copy link).
+- Theme-aware glass surfaces (header, hero cards, tags, mobile bar).
+
+Still to do yourself: add your WhatsApp number in `data/site.js`, replace the DUMMY prices and hours, and add real testimonials only once you have them.

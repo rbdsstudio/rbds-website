@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Icon from "./Icon";
 import Logo from "./Logo";
+import ThemeToggle from "./ThemeToggle";
 import { nav, site } from "../data/site";
 
 export default function Header() {
@@ -37,6 +38,7 @@ export default function Header() {
             <Link key={l.href} href={l.href} className={active(l.href) ? "on" : ""} aria-current={active(l.href) ? "page" : undefined}>{l.label}</Link>
           ))}
         </nav>
+        <div className="hdr-tools"><ThemeToggle /></div>
         <Link href="/contact" className="btn btn-primary btn-sm hdr-cta">Get a Free Quote <Icon name="arrow" size={16} /></Link>
         <button className="hdr-toggle" aria-expanded={open} aria-controls="mnav" onClick={() => setOpen(!open)}>
           <span className="burger" aria-hidden="true"><i /><i /><i /></span>
