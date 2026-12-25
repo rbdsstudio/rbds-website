@@ -17,7 +17,7 @@ export const site = {
   short: "RBDS",
   legacyBrand: "Rajesh Behera Digital Studio",
   founder: "Rajesh Behera",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://rajeshbehera.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://rbdsstudio.vercel.app",
   tagline: "Technology. Creativity. Innovation.",
   marketingLine: "Building Your Digital Future.",
   positioning: "A founder-led digital studio combining technology, creativity and practical business solutions.",
@@ -30,16 +30,16 @@ export const site = {
   region: "Odisha",
   country: "India",
   location: "Bhubaneswar, Odisha, India",
-  email: "rajeshbehera.works@gmail.com",
+  email: "hello.rbds@gmail.com", // business inbox for all client enquiries
   phone: "", // add e.g. "+91 90000 00000" to show it
   whatsapp: "", // country code + number, no "+", e.g. "919000000000"
   hours: "Mon – Sat, 10:00 AM – 7:00 PM IST", // DUMMY — confirm
   responseTime: "within one working day", // DUMMY — keep only if you can promise it
   // Founder's PERSONAL profiles (kept separate from the studio's official profiles below).
   social: {
+    portfolio: "https://rajeshbehera.vercel.app",
     linkedin: "https://www.linkedin.com/in/r-ajeshbehera",
     github: "https://github.com/r-ajeshbehera",
-    youtube: "https://youtube.com/@r_ajeshbehera",
   },
   languages: ["English", "Hindi", "Odia"],
 };
@@ -48,14 +48,14 @@ export const site = {
 // A link is shown on the website ONLY when `verified: true` AND `url` is set.
 // Set them after you have created/claimed each profile and checked the URL works.
 export const studioSocial = [
-  { platform: "Instagram", icon: "instagram", username: "@rb_digitalstudio", url: "", verified: false },
-  { platform: "LinkedIn", icon: "linkedin", username: "rb-digital-studio", url: "", verified: false },
-  { platform: "YouTube", icon: "youtube", username: "@rb_digitalstudio", url: "", verified: false },
-  { platform: "Facebook", icon: "facebook", username: "@rbdsstudio", url: "", verified: false },
-  { platform: "X", icon: "x", username: "@rbdsstudio", url: "", verified: false },
-  { platform: "Threads", icon: "threads", username: "@rb_digitalstudio", url: "", verified: false },
-  { platform: "GitHub", icon: "github", username: "rb-digital-studio", url: "", verified: false },
-  { platform: "Pinterest", icon: "pinterest", username: "@rb_digitalstudio", url: "", verified: false },
+  { platform: "Instagram", icon: "instagram", username: "@rbdsstudio", url: "https://www.instagram.com/rbdsstudio/", verified: true },
+  { platform: "Facebook", icon: "facebook", username: "@rbdsstudio", url: "https://www.facebook.com/rbdsstudio/", verified: true },
+  { platform: "X", icon: "x", username: "@rbdsstudio", url: "https://x.com/rbdsstudio", verified: true },
+  { platform: "GitHub", icon: "github", username: "rbdsstudio", url: "https://github.com/rbdsstudio", verified: true },
+  { platform: "LinkedIn", icon: "linkedin", username: "rbdsstudio", url: "https://www.linkedin.com/company/rbdsstudio", verified: false },
+  { platform: "YouTube", icon: "youtube", username: "@rbdsstudio", url: "https://www.youtube.com/@rbdsstudio", verified: false },
+  { platform: "Threads", icon: "threads", username: "@rbdsstudio", url: "https://www.threads.net/@rbdsstudio", verified: false },
+  { platform: "Pinterest", icon: "pinterest", username: "@rbdsstudio", url: "https://www.pinterest.com/rbdsstudio/", verified: false },
 ];
 export const liveStudioSocial = studioSocial.filter((s) => s.verified && s.url);
 

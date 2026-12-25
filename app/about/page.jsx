@@ -41,6 +41,7 @@ export default function About() {
             </div>
             <div className="phero-actions" style={{ marginTop: 0 }}>
               <Link href="/contact" className="btn btn-primary">Work with me <Icon name="arrow" size={16} /></Link>
+              <a className="btn btn-ghost" href={site.social.portfolio} target="_blank" rel="noopener noreferrer"><Icon name="external" size={16} /> Founder portfolio</a>
               <a className="btn btn-ghost" href={site.social.linkedin} target="_blank" rel="noopener noreferrer"><Icon name="linkedin" size={16} /> LinkedIn</a>
               <a className="btn btn-ghost" href={site.social.github} target="_blank" rel="noopener noreferrer"><Icon name="github" size={16} /> GitHub</a>
             </div>
