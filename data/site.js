@@ -17,7 +17,7 @@ export const site = {
   short: "RBDS",
   legacyBrand: "Rajesh Behera Digital Studio",
   founder: "Rajesh Behera",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://rbdsstudio.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://rbdsstudio.netlify.app",
   tagline: "Technology. Creativity. Innovation.",
   marketingLine: "Building Your Digital Future.",
   positioning: "A founder-led digital studio combining technology, creativity and practical business solutions.",
@@ -30,7 +30,7 @@ export const site = {
   region: "Odisha",
   country: "India",
   location: "Bhubaneswar, Odisha, India",
-  email: "hello.rbds@gmail.com", // business inbox for all client enquiries
+  email: "contact.rbdsstudio@gmail.com", // business inbox for all client enquiries
   phone: "", // add e.g. "+91 90000 00000" to show it
   whatsapp: "", // country code + number, no "+", e.g. "919000000000"
   hours: "Mon – Sat, 10:00 AM – 7:00 PM IST", // DUMMY — confirm
