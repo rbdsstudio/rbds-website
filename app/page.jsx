@@ -1,15 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import Icon from "../components/Icon";
-import Counter from "../components/Counter";
 import Accordion from "../components/Accordion";
 import AutoVideo from "../components/AutoVideo";
 import TimelineFill from "../components/TimelineFill";
 import ProjectQuiz from "../components/ProjectQuiz";
-import PriceCalculator from "../components/PriceCalculator";
-import { SectionHead, ServiceCard, ProjectCard, PostCard, Marquee, Testimonials, Cta, CheckList, JsonLd, Eyebrow, DemoCard } from "../components/Blocks";
-import { site, services, projects, reasons, workflow, industries, faqs, stats, tools, plans, demos, PRICES_CONFIRMED } from "../data/site";
-import { posts } from "../data/posts";
+import { SectionHead, ServiceCard, ProjectCard, Marquee, Testimonials, Cta, CheckList, JsonLd, Eyebrow, DemoCard } from "../components/Blocks";
+import { site, services, projects, reasons, workflow, faqs, tools, demos } from "../data/site";
 
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -27,10 +24,10 @@ export default function Home() {
           <div className="hero-copy">
             <p className="hero-kicker anim-up"><span className="live-dot" aria-hidden="true" /> Now taking new projects · Bhubaneswar, Odisha</p>
             <h1 className="words">
-              {"Digital solutions built for".split(" ").map((w, i) => <span key={i}><span className="w"><span style={{ "--i": i }}>{w}</span></span>{" "}</span>)}
+              {"Websites and automation for".split(" ").map((w, i) => <span key={i}><span className="w"><span style={{ "--i": i }}>{w}</span></span>{" "}</span>)}
               <span className="w"><span className="hl" style={{ "--i": 4 }}>growing businesses.</span></span>
             </h1>
-            <p className="lead anim-up a2">RB Digital Studio helps startups, small businesses and creators build a strong online presence with modern websites, SEO and smart automation — so you get found on Google, win more enquiries and spend less time on manual work.</p>
+            <p className="lead anim-up a2">RB Digital Studio is a founder-led studio in Bhubaneswar. I build fast business websites, set up local SEO and automate enquiry follow-ups, so small businesses get found on Google and keep track of every enquiry.</p>
             <p className="hero-brandline anim-up a2">Technology. Creativity. Innovation.</p>
             <div className="hero-ctas anim-up a3">
               <Link href="/contact" className="btn btn-primary btn-lg">Get a Free Quote <Icon name="arrow" size={18} /></Link>
@@ -76,6 +73,16 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ───────── WORK ───────── */}
+      <section className="sec sec-mist">
+        <div className="container">
+          <SectionHead eyebrow="Selected work" title="Real projects, honestly labelled" text="Software I've built or worked on. Team projects say so, and demos are always marked as demos." action={<Link href="/work" className="btn btn-ghost">View all work <Icon name="arrow" size={16} /></Link>} />
+          <div className="grid-3" data-stagger>
+            {projects.slice(0, 3).map((p, i) => <div key={p.slug} data-reveal><ProjectCard p={p} priority={i === 0} /></div>)}
+          </div>
+        </div>
+      </section>
+
       {/* ───────── QUIZ ───────── */}
       <section className="sec sec-quiz">
         <div className="container quiz-grid">
@@ -110,18 +117,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ───────── STATS ───────── */}
-      <section className="stats-band">
-        <div className="container stats" data-stagger>
-          {stats.map((s) => (
-            <div key={s.label} className="stat" data-reveal>
-              <b><Counter value={s.value} prefix={s.prefix} suffix={s.suffix} /></b>
-              <span>{s.label}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* ───────── PROCESS ───────── */}
       <section className="sec">
         <div className="container">
@@ -140,70 +135,35 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ───────── WORK ───────── */}
-      <section className="sec sec-mist">
-        <div className="container">
-          <SectionHead eyebrow="Selected work" title="Real projects, honestly labelled" text="Software I've built or worked on. Team projects say so, and demos are always marked as demos." action={<Link href="/work" className="btn btn-ghost">View all work <Icon name="arrow" size={16} /></Link>} />
-          <div className="grid-3" data-stagger>
-            {projects.slice(0, 3).map((p, i) => <div key={p.slug} data-reveal><ProjectCard p={p} priority={i === 0} /></div>)}
-          </div>
-        </div>
-      </section>
-
       {/* ───────── DEMOS ───────── */}
-      <section className="sec">
+      <section className="sec sec-mist">
         <div className="container">
           <SectionHead eyebrow="Live demos" title="Try what I build — right now" text="Interactive demos for every service, built with sample data. Click around, they really work." action={<Link href="/demos" className="btn btn-ghost">All demos <Icon name="arrow" size={16} /></Link>} />
           <div className="grid-3" data-stagger>{demos.slice(0, 3).map((d) => <div key={d.slug} data-reveal><DemoCard d={d} /></div>)}</div>
         </div>
       </section>
 
-      {/* ───────── INDUSTRIES ───────── */}
-      <section className="sec sec-mist">
-        <div className="container">
-          <SectionHead eyebrow="Industries" title="Built for businesses like yours" text="Practical digital tools for local businesses that want to look professional and save time." center />
-          <div className="inds" data-stagger>
-            {industries.map((x) => (
-              <Link key={x.title} href="/industries" className="ind" data-reveal>
-                <Image src={x.image} alt="" fill sizes="(max-width: 700px) 100vw, 33vw" />
-                <div className="ind-body">
-                  <span className="ind-ic"><Icon name={x.icon} size={20} /></span>
-                  <h3>{x.title}</h3>
-                  <p>{x.text}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <Testimonials />
 
-      {/* ───────── PRICING ───────── */}
-      <section className="sec sec-mist">
+      {/* ───────── PRICING (how it works) ───────── */}
+      <section className="sec">
         <div className="container">
-          <SectionHead eyebrow="Pricing" title="Packages" text="Clear scopes for common projects. Every project gets a written quote before work begins." center />
-          <div className="plans plans-light" data-stagger>
-            {plans.map((p) => (
-              <article key={p.name} className={`plan ${p.featured ? "plan-hot" : ""}`} data-reveal>
-                <h3>{p.name}</h3>
-                <p className="plan-for">{p.for}</p>
-                <p className="plan-price">{PRICES_CONFIRMED ? <><b>{p.price}</b> <span>{p.unit}</span></> : <b>Written quote</b>}</p>
-                <CheckList items={p.items} />
-                <Link href="/contact" className={`btn btn-block ${p.featured ? "btn-primary" : "btn-outline-white"}`}>Get started</Link>
-              </article>
-            ))}
+          <div className="price-band" data-reveal>
+            <div>
+              <Eyebrow>Pricing</Eyebrow>
+              <h2>A written quote for every project</h2>
+              <p className="lead">Your price depends on pages, features and content. After a free call you get a fixed written quote with scope, timeline and payment terms: 50% to start, 50% on approval. Domain, hosting and third-party costs are listed separately, and nothing is added without your written OK.</p>
+            </div>
+            <div className="price-band-cta">
+              <Link href="/contact" className="btn btn-primary btn-lg">Get a Free Quote <Icon name="arrow" size={18} /></Link>
+              <Link href="/pricing" className="link">How pricing works <Icon name="arrow" size={16} /></Link>
+            </div>
           </div>
-          <p className="center plans-note" data-reveal>Domain, hosting and third-party costs are listed separately in your quote. <Link href="/pricing">How pricing works →</Link></p>
-          {PRICES_CONFIRMED && <div className="calc-wrap" data-reveal>
-            <SectionHead eyebrow="Price calculator" title="Estimate your website cost" center />
-            <PriceCalculator />
-          </div>}
         </div>
       </section>
 
       {/* ───────── FAQ ───────── */}
-      <section className="sec">
+      <section className="sec sec-mist">
         <div className="container faq-grid">
           <div data-reveal>
             <Eyebrow>FAQ</Eyebrow>
@@ -219,16 +179,6 @@ export default function Home() {
             </div>
           </div>
           <div data-reveal><Accordion items={faqs.slice(0, 6)} /></div>
-        </div>
-      </section>
-
-      {/* ───────── INSIGHTS ───────── */}
-      <section className="sec sec-mist">
-        <div className="container">
-          <SectionHead eyebrow="Insights" title="Practical guides for business owners" action={<Link href="/blog" className="btn btn-ghost">All articles <Icon name="arrow" size={16} /></Link>} />
-          <div className="grid-3" data-stagger>
-            {posts.map((p) => <div key={p.slug} data-reveal><PostCard post={p} /></div>)}
-          </div>
         </div>
       </section>
 

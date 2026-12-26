@@ -1,0 +1,32 @@
+# RB Digital Studio (RBDS)
+
+> RB Digital Studio is a founder-led digital studio in Bhubaneswar, Odisha, India, run by Rajesh Behera. It builds business websites, local SEO setups, website care plans and simple business automations for small businesses. Every project starts with a written quote. Tagline: Technology. Creativity. Innovation.
+
+Facts:
+- Founder: Rajesh Behera (MCA student, Silicon University, Bhubaneswar). Portfolio: https://rajeshbehera.vercel.app
+- Stage: early-stage, solo founder. No staff, no office address, not an incorporated company.
+- Public contact: contact.rbdsstudio@gmail.com
+- Languages: English, Hindi, Odia
+- Pricing: no published prices. Each project gets a written quote after a free call; 50% advance, 50% on approval.
+- Clients own their domain, hosting and finished work.
+
+## Services available now
+- [Website Development](https://rbdsstudio.netlify.app/services/website-development): business websites and landing pages
+- [SEO & Local Search](https://rbdsstudio.netlify.app/services/seo-local-search): on-page SEO, Search Console, local search setup
+- [Website Care & Maintenance](https://rbdsstudio.netlify.app/services/website-care): monthly updates, backups and small edits
+
+## Pilot services (limited scope)
+- [Business Automation](https://rbdsstudio.netlify.app/services/business-automation): enquiry forms, alerts and follow-up workflows
+- [Sheets & Dashboards](https://rbdsstudio.netlify.app/services/sheets-dashboards): Google Sheets trackers and dashboards
+
+## Not offered yet
+Digital design, social media management, mobile apps and AI solutions are listed as "coming soon".
+
+## Key pages
+- [How the process works](https://rbdsstudio.netlify.app/process)
+- [How pricing works](https://rbdsstudio.netlify.app/pricing)
+- [Work and projects](https://rbdsstudio.netlify.app/work): founder-built projects, labelled personal or team
+- [Live demos](https://rbdsstudio.netlify.app/demos): interactive demos built with sample data
+- [Frequently asked questions](https://rbdsstudio.netlify.app/faq)
+- [About RBDS and the founder](https://rbdsstudio.netlify.app/about)
+- [Contact](https://rbdsstudio.netlify.app/contact)

@@ -20,7 +20,7 @@ export default async function Post({ params }) {
   if (!p) notFound();
   const more = posts.filter((x) => x.slug !== p.slug);
   const d = new Date(p.date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
-  const ld = { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.excerpt, image: `${site.url}${p.image}`, datePublished: p.date, dateModified: p.date, author: { "@type": "Person", name: site.founder, url: `${site.url}/about` }, publisher: { "@id": `${site.url}/#business` }, mainEntityOfPage: `${site.url}/blog/${p.slug}` };
+  const ld = { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.excerpt, image: `${site.url}${p.image}`, datePublished: p.date, dateModified: p.date, author: { "@type": "Person", name: site.founder, url: `${site.url}/about` }, publisher: { "@id": `${site.url}/#organization` }, mainEntityOfPage: `${site.url}/blog/${p.slug}` };
   return (
     <>
       <JsonLd data={ld} />

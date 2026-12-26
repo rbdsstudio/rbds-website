@@ -19,7 +19,7 @@ const values = [
 ];
 
 export default function About() {
-  const ld = { "@context": "https://schema.org", "@type": "Person", name: site.founder, jobTitle: "Founder & Developer", worksFor: { "@id": `${site.url}/#business` }, url: `${site.url}/about`, image: `${site.url}/images/profile.jpg`, sameAs: Object.values(site.social), alumniOf: "Silicon University, Bhubaneswar", knowsLanguage: ["English", "Hindi", "Odia"] };
+  const ld = { "@context": "https://schema.org", "@type": "Person", "@id": `${site.url}/#founder`, name: site.founder, jobTitle: "Founder & Developer", worksFor: { "@id": `${site.url}/#organization` }, url: `${site.url}/about`, image: `${site.url}/images/profile.jpg`, sameAs: Object.values(site.social), affiliation: { "@type": "CollegeOrUniversity", name: "Silicon University, Bhubaneswar" }, knowsLanguage: ["English", "Hindi", "Odia"] };
   return (
     <>
       <JsonLd data={ld} />

@@ -401,11 +401,11 @@ export const projects = [
 
 // Interactive demos — one for each service. All use sample data.
 export const demos = [
-  { slug: "business-website", service: "website-development", icon: "globe", title: "Business website demo", text: "A complete one-page website for a sample coaching centre — the kind of site I build for small businesses.", image: "/images/stock/students.jpg" },
-  { slug: "seo-checker", service: "seo-local-search", icon: "search", title: "SEO snippet checker", text: "A working tool: type a page title and description and see how it looks on Google, with instant SEO checks.", image: "/images/stock/analytics.jpg" },
-  { slug: "enquiry-assistant", service: "business-automation", icon: "flow", title: "Enquiry assistant demo", text: "Chat with a sample coaching-centre assistant and watch every enquiry land in a live sheet.", image: "/images/stock/dashboard.jpg" },
-  { slug: "expense-dashboard", service: "sheets-dashboards", icon: "sheet", title: "Expense dashboard demo", text: "Add income and expenses and watch the monthly dashboard and charts update instantly.", image: "/images/stock/planning.jpg" },
-  { slug: "site-health", service: "website-care", icon: "shield", title: "Website care report demo", text: "A sample monthly care report: uptime, speed, backups, updates and the changes made.", image: "/images/stock/code.jpg" },
+  { slug: "business-website", service: "website-development", icon: "globe", title: "Business website demo", text: "A complete one-page website for a sample coaching centre — the kind of site I build for small businesses.", image: "/images/demos/business-website.jpg" },
+  { slug: "seo-checker", service: "seo-local-search", icon: "search", title: "SEO snippet checker", text: "A working tool: type a page title and description and see how it looks on Google, with instant SEO checks.", image: "/images/demos/seo-checker.jpg" },
+  { slug: "enquiry-assistant", service: "business-automation", icon: "flow", title: "Enquiry assistant demo", text: "Chat with a sample coaching-centre assistant and watch every enquiry land in a live sheet.", image: "/images/demos/enquiry-assistant.jpg" },
+  { slug: "expense-dashboard", service: "sheets-dashboards", icon: "sheet", title: "Expense dashboard demo", text: "Add income and expenses and watch the monthly dashboard and charts update instantly.", image: "/images/demos/expense-dashboard.jpg" },
+  { slug: "site-health", service: "website-care", icon: "shield", title: "Website care report demo", text: "A sample monthly care report: uptime, speed, backups, updates and the changes made.", image: "/images/demos/site-health.jpg" },
 ];
 
 export const reasons = [
@@ -430,7 +430,7 @@ export const industries = [
   { icon: "book", title: "Education & coaching", text: "Admission enquiries, batch and fee pages, and automated replies for parents.", image: "/images/stock/students.jpg" },
   { icon: "heart", title: "Clinics & healthcare", text: "Clinic websites, appointment enquiries and patient reminders.", image: "/images/stock/clinic.jpg" },
   { icon: "bag", title: "Retail & shops", text: "Product catalogues, stock trackers and local search visibility.", image: "/images/stock/shop.jpg" },
-  { icon: "briefcase", title: "Professional services", text: "Credible service websites and lead follow-up for consultants and firms.", image: "/images/stock/talk.jpg" },
+  { icon: "briefcase", title: "Professional services", text: "Credible service websites and lead follow-up for consultants and firms.", image: "/images/stock/analytics.jpg" },
   { icon: "rocket", title: "Startups", text: "A fast first website, landing pages and simple systems that grow with you.", image: "/images/stock/startup.jpg" },
   { icon: "home", title: "Real estate & PGs", text: "Listing pages, enquiry capture and booking trackers.", image: "/images/stock/realestate.jpg" },
 ];
@@ -457,7 +457,15 @@ export const faqs = [
   { q: "Will my website be SEO-friendly?", a: "Yes. Every site includes clean page structure, titles and descriptions, schema markup, a sitemap, fast loading and Search Console setup." },
   { q: "Can you redesign an existing website?", a: "Yes. I'll review your current site, keep what works, and rebuild the rest — without losing your existing search rankings where possible." },
   { q: "Do you provide maintenance after launch?", a: "Yes. You get a walkthrough at handover, and optional monthly care plans for updates, backups and small changes." },
-  { q: "Do you work with clients outside Bhubaneswar?", a: "Yes. Calls, previews and handover all happen online, so I work with businesses across India and abroad." },
+  { q: "Do you work with clients outside Bhubaneswar?", a: "Yes. Calls, previews and handover all happen online, so I can work with businesses anywhere in India. If you are outside India, ask first and I will confirm before quoting." },
+  { q: "What do I need to provide?", a: "Your logo, the text for each page (or notes I can turn into text), photos you own or have the right to use, and one person who approves the work. I send a simple checklist after you accept the quote." },
+  { q: "Who owns the website when it is finished?", a: "You do. Once the project is paid, the design and content made for you are yours. Your domain, hosting and other accounts are created in your own name, so you stay in control even if we stop working together." },
+  { q: "How do payments work?", a: "50% before work starts and 50% when you approve the finished work, before handover. Payment is by UPI or bank transfer. If you cancel before delivery, the advance is refunded minus the work already done." },
+  { q: "What if I want changes after the quote is agreed?", a: "Small fixes within the agreed scope are included. New pages or features are quoted separately in writing, with the extra cost and any change to the delivery date, and start only after you approve." },
+  { q: "Do you use AI in your work?", a: "Yes, as a tool for drafting, design and code, and every output is checked by me before you see it. I never put your private data or passwords into AI tools." },
+  { q: "How do you handle access to my accounts?", a: "I ask to be invited to your hosting, Google or social accounts with the smallest role needed, instead of asking for passwords. After handover I remove my access, unless you have a care plan." },
+  { q: "Can you guarantee Google rankings or more sales?", a: "No one honestly can. I guarantee the agreed scope: a fast, mobile-friendly site with correct SEO setup and a working enquiry form, tested before handover." },
+  { q: "I am an existing client and something is broken. What do I do?", a: "Email contact.rbdsstudio@gmail.com with the page and what went wrong. I aim to reply within one working day. Problems in work I delivered are fixed free of charge during the support period written in your quote." },
   { q: "I'm not technical. Is that a problem?", a: "Not at all. I explain everything in simple words — in English, Hindi or Odia — and show you how to use what I build." },
 ];
 

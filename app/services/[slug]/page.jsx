@@ -27,7 +27,7 @@ export default async function ServicePage({ params }) {
   const demo = demos.find((d) => d.service === s.slug);
   const others = live.filter((x) => x.slug !== s.slug).slice(0, 3);
   const ld = [
-    { "@context": "https://schema.org", "@type": "Service", name: s.title, description: s.intro, serviceType: s.title, url: `${site.url}/services/${s.slug}`, image: `${site.url}${s.image}`, provider: { "@id": `${site.url}/#business` }, areaServed: "IN" },
+    { "@context": "https://schema.org", "@type": "Service", name: s.title, description: s.intro, serviceType: s.title, url: `${site.url}/services/${s.slug}`, image: `${site.url}${s.image}`, provider: { "@id": `${site.url}/#organization` }, areaServed: "IN" },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: s.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
   ];
   return (

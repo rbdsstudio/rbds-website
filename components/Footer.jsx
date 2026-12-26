@@ -52,7 +52,6 @@ export default function Footer() {
           <Link href="/contact" className="btn btn-primary btn-sm">Start a project <Icon name="arrow" size={16} /></Link>
         </div>
       </div>
-      <div className="container ftr-big" aria-hidden="true">{site.marketingLine}</div>
       <div className="container ftr-bottom">
         <span>© {year} {site.brand} ({site.short}). All rights reserved.</span>
         <span className="ftr-legal">

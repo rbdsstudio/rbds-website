@@ -1141,3 +1141,13 @@ a.svc:hover .spot { opacity: 1; }
 .plans-note a { text-decoration: underline; text-underline-offset: 3px; }
 /* Footer links: at least 24px tall tap targets (WCAG 2.2 target size). */
 .ftr a { display: inline-block; min-height: 24px; padding-block: 3px; }
+
+/* Pricing band (homepage): one honest block instead of three empty price cards. */
+.price-band { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(28px, 4vw, 48px); border: 1px solid var(--line, rgba(20,33,61,.1)); border-radius: 20px; background: var(--surface, #fff); }
+.price-band .lead { max-width: 62ch; margin-top: 12px; }
+.price-band-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+@media (max-width: 860px) { .price-band { grid-template-columns: 1fr; } }
+
+/* FAQ topic groups */
+.faq-group + .faq-group { margin-top: clamp(36px, 5vw, 56px); }
+.faq-group-h { font-size: clamp(1.25rem, 2vw, 1.5rem); margin-bottom: 14px; }
