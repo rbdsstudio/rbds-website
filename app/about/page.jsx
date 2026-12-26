@@ -23,7 +23,7 @@ export default function About() {
   return (
     <>
       <JsonLd data={ld} />
-      <PageHero crumbs={[{ name: "About", href: "/about" }]} eyebrow="About the studio" title="A small studio focused on practical technology" text={`${site.brand} helps startups and small businesses get online, get found and save time — with simple, well-built digital tools.`} image="/images/stock/office.jpg" />
+      <PageHero crumbs={[{ name: "About", href: "/about" }]} eyebrow="About the studio" title="A small studio focused on practical technology" text={`${site.brand} helps startups and small businesses get online, get found and save time — with simple, well-built digital tools.`} image="/images/stock/design.jpg" />
 
       <section className="sec">
         <div className="container founder">

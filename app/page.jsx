@@ -90,7 +90,7 @@ export default function Home() {
       <section className="sec sec-mist">
         <div className="container why">
           <div className="why-media" data-reveal>
-            <div className="why-img"><Image src="/images/stock/meeting.jpg" alt="Planning a website project around a table" fill sizes="(max-width: 900px) 100vw, 45vw" /></div>
+            <div className="why-img"><Image src="/images/stock/workspace.jpg" alt="A one-person developer workspace with a laptop" fill sizes="(max-width: 900px) 100vw, 45vw" /></div>
             <div className="why-badge">
               <b>1:1</b>
               <span>You work directly with the founder</span>
@@ -210,7 +210,7 @@ export default function Home() {
             <h2>Questions, answered</h2>
             <p className="lead">Can't find what you're looking for? Send a message and I'll reply personally.</p>
             <div className="faq-card">
-              <Image src="/images/stock/talk.jpg" alt="" width={640} height={400} sizes="(max-width: 900px) 100vw, 400px" />
+              <Image src="/images/stock/code.jpg" alt="" width={640} height={400} sizes="(max-width: 900px) 100vw, 400px" />
               <div>
                 <b>Still have questions?</b>
                 <p>Book a free 20-minute call.</p>

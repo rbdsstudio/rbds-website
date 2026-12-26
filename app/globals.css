@@ -1138,3 +1138,6 @@ a.svc:hover .spot { opacity: 1; }
 [data-theme="dark"] .status-available, [data-theme="dark"] .badge-available { background: #0f2a20; color: #6ee7a8; }
 [data-theme="dark"] .status-pilot, [data-theme="dark"] .badge-pilot { background: #2b2112; color: #f6b56b; }
 [data-theme="dark"] .status-coming, [data-theme="dark"] .badge-coming, [data-theme="dark"] .svc-coming .svc-ic { background: #1b2540; color: var(--muted); }
+.plans-note a { text-decoration: underline; text-underline-offset: 3px; }
+/* Footer links: at least 24px tall tap targets (WCAG 2.2 target size). */
+.ftr a { display: inline-block; min-height: 24px; padding-block: 3px; }
