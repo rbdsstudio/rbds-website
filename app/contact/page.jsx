@@ -20,7 +20,7 @@ export default function Contact() {
                 {site.phone && <li><span className="ci"><Icon name="phone" size={20} /></span><div><b>Phone</b><a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></div></li>}
                 {site.whatsapp && <li><span className="ci"><Icon name="chat" size={20} /></span><div><b>WhatsApp</b><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer">Message on WhatsApp</a></div></li>}
                 <li><span className="ci"><Icon name="pin" size={20} /></span><div><b>Location</b><span>{site.location}</span></div></li>
-                <li><span className="ci"><Icon name="clock" size={20} /></span><div><b>Hours</b><span>{site.hours}</span></div></li>
+                {site.hours && <li><span className="ci"><Icon name="clock" size={20} /></span><div><b>Hours</b><span>{site.hours}</span></div></li>}
               </ul>
             </div>
             <div className="card" data-reveal>

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Icon from "../../../components/Icon";
 import Accordion from "../../../components/Accordion";
 import { PageHero, ServiceCard, Cta, CheckList, JsonLd, SectionHead } from "../../../components/Blocks";
-import { site, services, demos } from "../../../data/site";
+import { site, services, demos, priceOf } from "../../../data/site";
 
 const live = services.filter((s) => s.status !== "coming");
 export function generateStaticParams() { return live.map((s) => ({ slug: s.slug })); }
@@ -14,7 +14,7 @@ export async function generateMetadata({ params }) {
   if (!s) return {};
   return {
     title: `${s.title} in Bhubaneswar`,
-    description: `${s.short} Starting from ${s.from}. Free consultation and a written quote from ${site.brand}.`,
+    description: `${s.short}${priceOf(s.from) ? ` Starting from ${s.from}.` : ""} Free consultation and a written quote from ${site.brand}.`,
     alternates: { canonical: `/services/${s.slug}` },
     openGraph: { title: `${s.title} | ${site.short}`, description: s.short, images: [s.image] },
   };
@@ -34,7 +34,7 @@ export default async function ServicePage({ params }) {
     <>
       <JsonLd data={ld} />
       <PageHero crumbs={[{ name: "Services", href: "/services" }, { name: s.title, href: `/services/${s.slug}` }]} eyebrow={s.status === "pilot" ? "Service · Pilot" : "Service"} title={s.title} text={s.intro} image={s.image}>
-        <div className="phero-meta"><span><Icon name="calendar" size={16} /> {s.timeline}</span><span><Icon name="file" size={16} /> From {s.from}</span><span><Icon name="check" size={16} /> Written quote first</span></div>
+        <div className="phero-meta"><span><Icon name="calendar" size={16} /> {s.timeline}</span>{priceOf(s.from) && <span><Icon name="file" size={16} /> From {s.from}</span>}<span><Icon name="check" size={16} /> Written quote first</span></div>
         <div className="phero-actions"><Link href={`/contact?service=${s.slug}`} className="btn btn-primary btn-lg">Get a Free Quote <Icon name="arrow" size={18} /></Link></div>
       </PageHero>
 
@@ -68,9 +68,8 @@ export default async function ServicePage({ params }) {
             </div>
           </div>
           <aside className="price-box" data-reveal>
-            <p className="from">Starting from</p>
-            <p className="amt">{s.from}</p>
-            <p className="muted" style={{ fontSize: ".9rem" }}>Final price depends on scope and is confirmed in a written quote.</p>
+            {priceOf(s.from) ? (<><p className="from">Starting from</p><p className="amt">{s.from}</p></>) : (<><p className="from">Price</p><p className="amt">Written quote</p></>)}
+            <p className="muted" style={{ fontSize: ".9rem" }}>The price depends on scope and is confirmed in a written quote before any work starts.</p>
             <hr />
             <dl>
               <div><dt>Typical timeline</dt><dd>{s.timeline}</dd></div>

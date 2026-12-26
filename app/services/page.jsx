@@ -3,7 +3,7 @@ import Image from "next/image";
 import Icon from "../../components/Icon";
 import ProjectQuiz from "../../components/ProjectQuiz";
 import { PageHero, SectionHead, ServiceCard, Cta, CheckList } from "../../components/Blocks";
-import { services, reasons, divisions, statusLabel } from "../../data/site";
+import { services, reasons, divisions, statusLabel, priceOf } from "../../data/site";
 
 export const metadata = {
   title: "Services — Website Design, SEO & Automation",
@@ -58,7 +58,7 @@ export default function Services() {
               <CheckList items={s.deliverables.slice(0, 4)} />
               <div className="phero-actions">
                 <Link href={`/services/${s.slug}`} className="btn btn-primary">Explore {s.title.split(" ")[0]} <Icon name="arrow" size={16} /></Link>
-                <span className="svc-from" style={{ alignSelf: "center" }}>From <b>{s.from}</b></span>
+                {priceOf(s.from) && <span className="svc-from" style={{ alignSelf: "center" }}>From <b>{s.from}</b></span>}
               </div>
             </div>
           </div>

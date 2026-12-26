@@ -8,7 +8,7 @@ import TimelineFill from "../components/TimelineFill";
 import ProjectQuiz from "../components/ProjectQuiz";
 import PriceCalculator from "../components/PriceCalculator";
 import { SectionHead, ServiceCard, ProjectCard, PostCard, Marquee, Testimonials, Cta, CheckList, JsonLd, Eyebrow, DemoCard } from "../components/Blocks";
-import { site, services, projects, reasons, workflow, industries, faqs, stats, tools, plans, demos } from "../data/site";
+import { site, services, projects, reasons, workflow, industries, faqs, stats, tools, plans, demos, PRICES_CONFIRMED } from "../data/site";
 import { posts } from "../data/posts";
 
 export const metadata = { alternates: { canonical: "/" } };
@@ -182,23 +182,23 @@ export default function Home() {
       {/* ───────── PRICING ───────── */}
       <section className="sec sec-mist">
         <div className="container">
-          <SectionHead eyebrow="Pricing" title="Simple, transparent pricing" text="Starting prices for common projects. Every project gets a written quote before work begins." center />
+          <SectionHead eyebrow="Pricing" title="Packages" text="Clear scopes for common projects. Every project gets a written quote before work begins." center />
           <div className="plans plans-light" data-stagger>
             {plans.map((p) => (
               <article key={p.name} className={`plan ${p.featured ? "plan-hot" : ""}`} data-reveal>
                 <h3>{p.name}</h3>
                 <p className="plan-for">{p.for}</p>
-                <p className="plan-price"><b>{p.price}</b> <span>{p.unit}</span></p>
+                <p className="plan-price">{PRICES_CONFIRMED ? <><b>{p.price}</b> <span>{p.unit}</span></> : <b>Written quote</b>}</p>
                 <CheckList items={p.items} />
                 <Link href="/contact" className={`btn btn-block ${p.featured ? "btn-primary" : "btn-outline-white"}`}>Get started</Link>
               </article>
             ))}
           </div>
-          <p className="center plans-note" data-reveal>Prices exclude domain, hosting and third-party costs. <Link href="/pricing">Compare plans →</Link></p>
-          <div className="calc-wrap" data-reveal>
+          <p className="center plans-note" data-reveal>Domain, hosting and third-party costs are listed separately in your quote. <Link href="/pricing">How pricing works →</Link></p>
+          {PRICES_CONFIRMED && <div className="calc-wrap" data-reveal>
             <SectionHead eyebrow="Price calculator" title="Estimate your website cost" center />
             <PriceCalculator />
-          </div>
+          </div>}
         </div>
       </section>
 

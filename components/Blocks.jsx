@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Icon from "./Icon";
 import AutoVideo from "./AutoVideo";
-import { site, statusLabel, testimonials, SHOW_SAMPLES } from "../data/site";
+import { site, statusLabel, testimonials, SHOW_SAMPLES, priceOf } from "../data/site";
 
 export function JsonLd({ data }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
@@ -77,7 +77,7 @@ export function ServiceCard({ s }) {
       <p>{s.short}</p>
       {!coming && (
         <div className="svc-foot">
-          {s.from && <span className="svc-from">From <b>{s.from}</b></span>}
+          {priceOf(s.from) ? <span className="svc-from">From <b>{s.from}</b></span> : <span className="svc-from">Written quote</span>}
           <span className="svc-go" aria-hidden="true"><Icon name="arrowUR" size={18} /></span>
         </div>
       )}

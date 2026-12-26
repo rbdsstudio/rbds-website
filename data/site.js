@@ -12,6 +12,12 @@
 
 export const SHOW_SAMPLES = process.env.NEXT_PUBLIC_SHOW_SAMPLES === "1";
 
+// PRICES: the figures below are drafts that have NOT been confirmed by the founder.
+// While this is false the site shows "Written quote" instead of any rupee amount and hides
+// the price calculator. Set your real prices in `plans` and each service's `from`, then set true.
+export const PRICES_CONFIRMED = false;
+export const priceOf = (v) => (PRICES_CONFIRMED ? v : null);
+
 export const site = {
   brand: "RB Digital Studio",
   short: "RBDS",
@@ -33,7 +39,7 @@ export const site = {
   email: "contact.rbdsstudio@gmail.com", // business inbox for all client enquiries
   phone: "", // add e.g. "+91 90000 00000" to show it
   whatsapp: "", // country code + number, no "+", e.g. "919000000000"
-  hours: "Mon – Sat, 10:00 AM – 7:00 PM IST", // DUMMY — confirm
+  hours: "", // add real working hours here when confirmed; hidden while empty
   responseTime: "within one working day", // DUMMY — keep only if you can promise it
   // Founder's PERSONAL profiles (kept separate from the studio's official profiles below).
   social: {
@@ -70,13 +76,14 @@ export const nav = [
 
 // Honest numbers only.
 export const stats = [
-  { value: 6, suffix: "", label: "Digital services" },
+  { value: 3, suffix: "", label: "Services taking projects now" },
   { value: 3, suffix: "", label: "Languages: English, Hindi, Odia" },
-  { value: 100, suffix: "%", label: "Projects with a written quote first" },
+  { value: 1, suffix: "", label: "Founder you deal with directly" },
   { value: 0, prefix: "₹", label: "Cost of your first consultation" },
 ];
 
-export const tools = ["Next.js", "React", "WordPress", "Java", "Spring Boot", "MySQL", "PostgreSQL", "Google Sheets", "Excel", "n8n", "Google Search Console", "Google Analytics", "Vercel", "Figma", "Git & GitHub", "WhatsApp Business"];
+// Only tools used in the site itself or in the founder projects shown on /work.
+export const tools = ["Next.js", "React", "Java", "Spring Boot", "MySQL", "PostgreSQL", "Google Sheets", "Google Search Console", "Netlify", "Git & GitHub"];
 
 // status: "available" | "pilot" | "coming"
 export const services = [
@@ -88,7 +95,7 @@ export const services = [
     title: "Website Development",
     short: "Fast, mobile-first business websites that explain what you do and turn visitors into enquiries.",
     intro: "A professional website is often the first impression a customer has of your business. I build clean, fast, mobile-first websites around the questions your customers ask and the one action you want them to take.",
-    from: "₹9,999", // DUMMY starting price
+    from: "₹9,999", // draft, unconfirmed
     timeline: "1–3 weeks",
     problems: [
       "Customers can't find you online, or your old site looks outdated on mobile.",
@@ -120,7 +127,7 @@ export const services = [
     title: "SEO & Local Search",
     short: "Get found on Google with technical SEO, local search setup and content that matches what customers search for.",
     intro: "Most customers search before they call. I fix the technical basics, set up your Google Business Profile and structure your pages so search engines — and people — understand exactly what you offer and where.",
-    from: "₹4,999", // DUMMY starting price
+    from: "₹4,999", // draft, unconfirmed
     timeline: "2–4 weeks",
     problems: [
       "Your business doesn't appear when people search for your service in your city.",
@@ -151,7 +158,7 @@ export const services = [
     title: "Business Automation",
     short: "Connect the tools you already use so enquiries, follow-ups and reminders happen without manual work.",
     intro: "Small teams lose hours copying data between apps and chasing follow-ups. I build simple automations around the tools you already use, so every enquiry is captured, answered and tracked.",
-    from: "₹6,999", // DUMMY starting price
+    from: "₹6,999", // draft, unconfirmed
     timeline: "1–2 weeks",
     problems: [
       "Enquiries on WhatsApp or email go unanswered after business hours.",
@@ -180,7 +187,7 @@ export const services = [
     title: "Sheets & Dashboards",
     short: "Simple Google Sheets and Excel systems for sales, stock and expenses — with a one-page dashboard.",
     intro: "You don't always need new software. A well-built spreadsheet with the right formulas and a clear dashboard can show you sales, stock and expenses at a glance.",
-    from: "₹2,999", // DUMMY starting price
+    from: "₹2,999", // draft, unconfirmed
     timeline: "3–10 days",
     problems: [
       "You don't know your real monthly sales or expenses without hours of calculation.",
@@ -206,7 +213,7 @@ export const services = [
     title: "Website Care & Maintenance",
     short: "Updates, backups, security checks and small changes — so your website stays fast, safe and current.",
     intro: "A website isn't finished at launch. I keep it updated, backed up and secure, and make the small content changes you need, so you can focus on your business.",
-    from: "₹1,499 / month", // DUMMY starting price
+    from: "₹1,499 / month", // draft, unconfirmed
     timeline: "Ongoing",
     problems: [
       "Your website hasn't been updated in months and you're not sure it's secure.",
@@ -428,7 +435,7 @@ export const industries = [
   { icon: "home", title: "Real estate & PGs", text: "Listing pages, enquiry capture and booking trackers.", image: "/images/stock/realestate.jpg" },
 ];
 
-// DUMMY pricing — edit names, prices and features to match your real offers.
+// DRAFT pricing (unconfirmed, hidden while PRICES_CONFIRMED is false).
 export const plans = [
   { name: "Starter", price: "₹9,999", unit: "one-time", for: "A professional one-page website or landing page.", items: ["1–3 page responsive website", "Contact form + WhatsApp button", "Basic on-page SEO", "Google Analytics setup", "1 round of revisions", "Launch in ~1 week"] },
   { name: "Business", price: "₹24,999", unit: "one-time", for: "A complete multi-page website built to win enquiries.", items: ["Up to 8 custom pages", "SEO-ready structure & schema", "Google Business Profile setup", "Speed & Core Web Vitals optimised", "Blog or updates section", "2 rounds of revisions", "30 days of post-launch support"], featured: true },
@@ -445,7 +452,7 @@ export const testimonials = [
 
 export const faqs = [
   { q: "What services do you offer?", a: "Business websites and landing pages, SEO and local search, business automation, Google Sheets dashboards and website care plans." },
-  { q: "How much does a website cost?", a: "It depends on the pages and features you need. Starter websites begin at the price shown on the Pricing page. After a short free call I send a written quote with the exact price." },
+  { q: "How much does a website cost?", a: "It depends on the pages and features you need. After a short free call I send a written quote with the exact price, scope and delivery date. You pay nothing until you agree to it." },
   { q: "How long does a project take?", a: "A simple website usually takes one to three weeks. Larger websites and automations depend on scope. The delivery date is written in your quote." },
   { q: "Will my website be SEO-friendly?", a: "Yes. Every site includes clean page structure, titles and descriptions, schema markup, a sitemap, fast loading and Search Console setup." },
   { q: "Can you redesign an existing website?", a: "Yes. I'll review your current site, keep what works, and rebuild the rest — without losing your existing search rankings where possible." },

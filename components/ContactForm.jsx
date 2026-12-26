@@ -72,7 +72,15 @@ export default function ContactForm() {
           company: values.company, startedAt: startedAt.current, source: source.current,
         }),
       });
-      if (!res.ok) throw new Error("failed");
+      if (!res.ok) {
+        // Backup channel: Netlify Forms (stored in the Netlify dashboard, emailed by its notification setting).
+        const backup = await fetch("/__forms.html", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({ "form-name": "enquiry", name: values.name, email: values.email, service: values.service, details: (extra ? `${extra}\n\n${values.details}` : values.details) + (source.current ? `\n\nLead source: ${source.current}` : ""), company: values.company || "" }).toString(),
+        });
+        if (!backup.ok) throw new Error("failed");
+      }
       router.push("/thank-you");
     } catch {
       setState("failed");

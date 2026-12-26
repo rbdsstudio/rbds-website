@@ -47,7 +47,7 @@ export default function Footer() {
             <li><Icon name="mail" size={18} /><a href={`mailto:${site.email}`}>{site.email}</a></li>
             {site.phone && <li><Icon name="phone" size={18} /><a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></li>}
             <li><Icon name="pin" size={18} /><span>{site.location}</span></li>
-            <li><Icon name="clock" size={18} /><span>{site.hours}</span></li>
+            {site.hours && <li><Icon name="clock" size={18} /><span>{site.hours}</span></li>}
           </ul>
           <Link href="/contact" className="btn btn-primary btn-sm">Start a project <Icon name="arrow" size={16} /></Link>
         </div>
