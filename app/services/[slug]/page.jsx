@@ -74,7 +74,7 @@ export default async function ServicePage({ params }) {
             <dl>
               <div><dt>Typical timeline</dt><dd>{s.timeline}</dd></div>
               <div><dt>Consultation</dt><dd>Free</dd></div>
-              <div><dt>Ownership</dt><dd>100% yours</dd></div>
+              <div><dt>Ownership</dt><dd>Yours after full payment</dd></div>
               <div><dt>Languages</dt><dd>EN · HI · OD</dd></div>
             </dl>
             <Link href={`/contact?service=${s.slug}`} className="btn btn-primary btn-block">Request a quote <Icon name="arrow" size={16} /></Link>

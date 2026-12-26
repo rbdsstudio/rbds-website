@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { services, site, budgets as budgetOptions } from "../data/site";
 import Icon from "./Icon";
 
-const empty = { name: "", email: "", phone: "", org: "", service: "", budget: "", timeline: "", country: "India", contactVia: "Email", website: "", details: "", consent: false, company: "" };
+const empty = { name: "", email: "", phone: "", org: "", service: "", budget: "", timeline: "", country: "India", contactVia: "Email", website: "", details: "", company: "" };
 
 function validate(v) {
   const e = {};
@@ -14,7 +14,6 @@ function validate(v) {
   if (!v.service) e.service = "Please choose the service you need.";
   if (v.details.trim().length < 20) e.details = "Please describe your project in at least 20 characters.";
   if (v.website.trim() && !/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}$/i.test(v.website.trim())) e.website = "Please enter a valid website address, like example.com.";
-  if (!v.consent) e.consent = "Please confirm you have read the Privacy Policy.";
   return e;
 }
 
@@ -106,7 +105,7 @@ export default function ContactForm() {
     <form ref={form} className="form" onSubmit={submit} noValidate>
       <div className="form-row">
         <div className="field"><label htmlFor="name">Full name <span aria-hidden="true">*</span></label><input {...field("name")} autoComplete="name" required />{err("name")}</div>
-        <div className="field"><label htmlFor="email">Business email <span aria-hidden="true">*</span></label><input {...field("email")} type="email" autoComplete="email" required />{err("email")}</div>
+        <div className="field"><label htmlFor="email">Email <span aria-hidden="true">*</span></label><input {...field("email")} type="email" autoComplete="email" required />{err("email")}</div>
       </div>
       <div className="form-row">
         <div className="field"><label htmlFor="phone">Phone / WhatsApp <span className="opt">(optional)</span></label><input {...field("phone")} type="tel" autoComplete="tel" inputMode="tel" placeholder="+91" /></div>
@@ -151,19 +150,15 @@ export default function ContactForm() {
       </div>
       </div>
       <div className="field"><label htmlFor="details">Project description <span aria-hidden="true">*</span></label><textarea {...field("details")} rows={5} placeholder="What does your business do, and what would you like to improve?" required />{err("details")}</div>
-      <div className="field field-check">
-        <label className="check"><input type="checkbox" id="consent" name="consent" checked={values.consent} onChange={change} aria-invalid={errors.consent ? true : undefined} aria-describedby={errors.consent ? "consent-error" : undefined} /> <span>I agree that RB Digital Studio may use these details to reply to my enquiry, as described in the <a href="/privacy">Privacy Policy</a>. <span aria-hidden="true">*</span></span></label>
-        {err("consent")}
-      </div>
+      <p className="form-note">We use these details only to reply to your enquiry and prepare a quote. They are stored with our database and email providers and deleted within 12 months if no project follows. You can ask us to delete them at any time. See the <a href="/privacy">Privacy Policy</a>.</p>
       <div className="hp" aria-hidden="true"><label htmlFor="company">Leave empty</label><input id="company" name="company" tabIndex={-1} autoComplete="off" value={values.company} onChange={change} /></div>
       <button className="btn btn-primary btn-lg btn-block" type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : <>Send enquiry <Icon name="arrow" size={18} /></>}</button>
       <div role="status" aria-live="polite" className="form-status">
         {state === "rejected" && <p className="form-fallback">{serverMsg}</p>}
         {state === "failed" && (
-          <p className="form-fallback">Sorry, the form couldn't send right now — your details are safe. <a href={`mailto:${site.email}?subject=${encodeURIComponent("Project enquiry: " + (values.service || "Website"))}&body=${encodeURIComponent(`Name: ${values.name}\nEmail: ${values.email}\nPhone: ${values.phone}\nCompany: ${values.org}\nBudget: ${values.budget}\nTimeline: ${values.timeline}\nCountry: ${values.country}\nPreferred contact: ${values.contactVia}\nWebsite: ${values.website}\n\n${values.details}`)}`}>Click here to send it by email instead</a>.</p>
+          <p className="form-fallback">Sorry, the form couldn't send right now. <a href={`mailto:${site.email}?subject=${encodeURIComponent("Project enquiry: " + (values.service || "Website"))}&body=${encodeURIComponent(`Name: ${values.name}\nEmail: ${values.email}\nPhone: ${values.phone}\nCompany: ${values.org}\nBudget: ${values.budget}\nTimeline: ${values.timeline}\nCountry: ${values.country}\nPreferred contact: ${values.contactVia}\nWebsite: ${values.website}\n\n${values.details}`)}`}>Click here to send it by email instead</a>.</p>
         )}
       </div>
-      <p className="form-note">Your details are used only to reply to your enquiry. See the <a href="/privacy">Privacy Policy</a>.</p>
     </form>
   );
 }

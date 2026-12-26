@@ -52,3 +52,9 @@ All crawlers allowed (`/api/` and `/thank-you` excluded). See the portfolio note
 - Next.js 15.3.8 → 15.5.31 (critical image-optimiser advisories; this site uses AVIF). PostCSS and sharp pinned to patched versions via `overrides`. `npm audit`: 0 vulnerabilities.
 - `/api/contact`: no fake success for fast human submits, trusted Netlify client IP for rate limiting, service allowlist, header-safe fields, 20 KB body cap. Validation errors are shown instead of being re-sent to the Netlify Forms backup.
 - `supabase/contact_messages.sql`: length constraints added (run once in the Supabase SQL editor).
+
+## Legal pages and consent (26 Dec 2026)
+- `/privacy`, `/terms`, `/refund-policy` (new) and `/accessibility` are written from what the code really does. If you add a form field, script, integration or payment flow, update `/privacy` in the same change.
+- No cookies by default. Google Analytics loads only if `NEXT_PUBLIC_GA_ID` is set **and** the visitor presses Accept in the banner (`components/AnalyticsConsent.jsx`). "Cookie choices" in the footer reopens it; rejecting deletes `_ga` cookies.
+- The contact form has no mandatory checkbox. A notice above the Send button explains use, storage and deletion.
+- Never show a GSTIN, registration number or street address that does not exist.

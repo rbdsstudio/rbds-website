@@ -3,6 +3,7 @@ import Icon from "./Icon";
 import BackToTop from "./BackToTop";
 import Image from "next/image";
 import { site, services, liveStudioSocial } from "../data/site";
+import CookieChoicesLink from "./CookieChoicesLink";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -57,7 +58,10 @@ export default function Footer() {
         <span className="ftr-legal">
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
+          <Link href="/refund-policy">Refunds and cancellation</Link>
+          <Link href="/privacy#grievance">Grievance contact</Link>
           <Link href="/accessibility">Accessibility</Link>
+          {process.env.NEXT_PUBLIC_GA_ID && <CookieChoicesLink />}
           <a href="/sitemap.xml">Sitemap</a>
         </span>
       </div>

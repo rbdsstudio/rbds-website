@@ -1,7 +1,6 @@
 import "@fontsource-variable/inter";
 import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
-import Script from "next/script";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Reveal from "../components/Reveal";
@@ -10,6 +9,7 @@ import FloatingContact from "../components/FloatingContact";
 import Tilt from "../components/Tilt";
 import { JsonLd } from "../components/Blocks";
 import { site, services, liveStudioSocial } from "../data/site";
+import AnalyticsConsent from "../components/AnalyticsConsent";
 
 const title = `${site.brand} | Web Development, SEO & Automation in Bhubaneswar`;
 const gaId = process.env.NEXT_PUBLIC_GA_ID;
@@ -87,12 +87,7 @@ export default function RootLayout({ children }) {
         <MobileBar />
         <FloatingContact />
         <Tilt />
-        {gaId && (
-          <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
-            <Script id="ga" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');`}</Script>
-          </>
-        )}
+        {gaId && <AnalyticsConsent gaId={gaId} />}
       </body>
     </html>
   );

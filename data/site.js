@@ -212,7 +212,7 @@ export const services = [
     image: "/images/stock/code.jpg",
     title: "Website Care & Maintenance",
     short: "Updates, backups, security checks and small changes — so your website stays fast, safe and current.",
-    intro: "A website isn't finished at launch. I keep it updated, backed up and secure, and make the small content changes you need, so you can focus on your business.",
+    intro: "A website isn't finished at launch. I keep it updated, backed up and patched, and make the small content changes you need, so you can focus on your business.",
     from: "₹1,499 / month", // draft, unconfirmed
     timeline: "Ongoing",
     problems: [
@@ -291,7 +291,7 @@ export const projects = [
     poster: "/media/projects/aashraynet-poster.jpg",
     summary: "Live shelter occupancy, relief stock and supply requests for Odisha districts during cyclones — with a public page families can use to find shelters.",
     problem: "During cyclones, shelter occupancy and relief supplies are tracked on paper and phone calls, so people are sent to full shelters.",
-    solution: "Secure role-based dashboards for district, shelter and supply staff; race-safe check-in that never double-books the last place; nearest-shelter search and shortage alerts.",
+    solution: "Role-based dashboards for district, shelter and supply staff; race-safe check-in that never double-books the last place; nearest-shelter search and shortage alerts.",
     results: ["Nearest shelter with free places", "Live occupancy for every shelter", "Race-safe check-in", "Supply shortage alerts"],
     tools: ["Java 21", "Spring Boot", "Spring Security", "MySQL", "React", "Docker"],
     shots: [
@@ -331,8 +331,8 @@ export const projects = [
     image: "/images/stock/education.jpg",
     summary: "School website and admin system for admissions, fees and class promotion. Built by a team as an MCA final-year project — I worked on the backend.",
     problem: "The school managed admissions and fees on paper registers, and had no public website parents could trust.",
-    solution: "A public website plus an admin panel for student records, fee collection and academic-year promotion, with secure logins. My part was the Spring Boot + MySQL backend and its APIs.",
-    results: ["Paper admission and fee registers moved into one system", "Role-based, secure admin access", "Academic-year promotion with history"],
+    solution: "A public website plus an admin panel for student records, fee collection and academic-year promotion, with role-based logins. My part was the Spring Boot + MySQL backend and its APIs.",
+    results: ["Paper admission and fee registers moved into one system", "Role-based admin access with login", "Academic-year promotion with history"],
     tools: ["Angular", "Spring Boot", "MySQL", "JWT", "Docker"],
     links: {},
   },
@@ -464,7 +464,7 @@ export const faqs = [
   { q: "What if I want changes after the quote is agreed?", a: "Small fixes within the agreed scope are included. New pages or features are quoted separately in writing, with the extra cost and any change to the delivery date, and start only after you approve." },
   { q: "Do you use AI in your work?", a: "Yes, as a tool for drafting, design and code, and every output is checked by me before you see it. I never put your private data or passwords into AI tools." },
   { q: "How do you handle access to my accounts?", a: "I ask to be invited to your hosting, Google or social accounts with the smallest role needed, instead of asking for passwords. After handover I remove my access, unless you have a care plan." },
-  { q: "Can you guarantee Google rankings or more sales?", a: "No one honestly can. I guarantee the agreed scope: a fast, mobile-friendly site with correct SEO setup and a working enquiry form, tested before handover." },
+  { q: "Can you guarantee Google rankings or more sales?", a: "No one honestly can. What I commit to in writing is the agreed scope: a fast, mobile-friendly site with correct SEO setup and a working enquiry form, tested before handover." },
   { q: "I am an existing client and something is broken. What do I do?", a: "Email contact.rbdsstudio@gmail.com with the page and what went wrong. I aim to reply within one working day. Problems in work I delivered are fixed free of charge during the support period written in your quote." },
   { q: "I'm not technical. Is that a problem?", a: "Not at all. I explain everything in simple words — in English, Hindi or Odia — and show you how to use what I build." },
 ];
