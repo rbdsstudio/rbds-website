@@ -1,0 +1,6 @@
+[build.environment]
+  # These two variables are marked as secret in Netlify, but their values are
+  # public: the contact email and site address appear on every page. Without this,
+  # secret scanning finds them in the build output and fails the deploy.
+  # Scanning stays on for every other variable. Never list a real secret here.
+  SECRETS_SCAN_OMIT_KEYS = "CONTACT_TO_EMAIL,NEXT_PUBLIC_SITE_URL"
