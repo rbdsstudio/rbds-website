@@ -21,7 +21,7 @@ export default function Footer() {
           <p className="ftr-founder">Founder profiles:{" "}
             <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>{" · "}
             <a href={site.social.github} target="_blank" rel="noopener noreferrer">GitHub</a>{" · "}
-            <a href={site.social.youtube} target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a href={site.social.portfolio} target="_blank" rel="noopener noreferrer">Portfolio</a>
           </p>
         </div>
         <div>
