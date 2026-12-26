@@ -4,7 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// Called once a day by Vercel Cron so the free Supabase project stays active.
+// Called once a day by the Netlify scheduled function (netlify/functions/keepalive.mjs) so the free Supabase project stays active.
 export async function GET() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
