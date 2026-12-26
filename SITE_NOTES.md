@@ -40,3 +40,15 @@ All crawlers allowed (`/api/` and `/thank-you` excluded). See the portfolio note
 3. Google Business Profile: only if eligible. An online-only business with no shop front should not create one with a fake address.
 4. Privacy and Terms pages: legal review before 13 May 2027 (DPDP Rules).
 5. A custom domain would help brand search and verified email sending (paid; your decision).
+
+## Launch and security pass (26 Dec 2026, evening)
+- Preview deployments now send `Disallow: /` and `noindex` (production unchanged). Tested both ways.
+- Optional Search Console / Bing ownership tags via `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and `NEXT_PUBLIC_BING_SITE_VERIFICATION`.
+- IndexNow: key file in `public/`, `node scripts/indexnow.mjs` after changes (Bing and partners; not Google).
+- Content-Security-Policy added (production only), plus Cross-Origin-Opener-Policy. No violations on any page in Chrome, Firefox or WebKit.
+- JSON-LD output escapes `<`.
+- `.github/dependabot.yml` (weekly npm + Actions), `SECURITY.md`, stricter `.gitignore`.
+- Gitleaks on full history: no leaks. Semgrep: no open findings.
+- Next.js 15.3.8 → 15.5.31 (critical image-optimiser advisories; this site uses AVIF). PostCSS and sharp pinned to patched versions via `overrides`. `npm audit`: 0 vulnerabilities.
+- `/api/contact`: no fake success for fast human submits, trusted Netlify client IP for rate limiting, service allowlist, header-safe fields, 20 KB body cap. Validation errors are shown instead of being re-sent to the Netlify Forms backup.
+- `supabase/contact_messages.sql`: length constraints added (run once in the Supabase SQL editor).

@@ -22,6 +22,7 @@ export default function ContactForm() {
   const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState({});
   const [state, setState] = useState("idle");
+  const [serverMsg, setServerMsg] = useState("");
   const startedAt = useRef(Date.now());
   const source = useRef("");
   const form = useRef(null);
@@ -72,8 +73,15 @@ export default function ContactForm() {
           company: values.company, startedAt: startedAt.current, source: source.current,
         }),
       });
+      if (res.status >= 400 && res.status < 500) {
+        // The server rejected the input (validation, too fast, rate limit): show its message, don't bypass it.
+        const data = await res.json().catch(() => ({}));
+        setServerMsg(data.error || "Please check the form and try again.");
+        setState("rejected");
+        return;
+      }
       if (!res.ok) {
-        // Backup channel: Netlify Forms (stored in the Netlify dashboard, emailed by its notification setting).
+        // Delivery failed on our side (5xx). Backup channel: Netlify Forms (stored in the Netlify dashboard, emailed by its notification setting).
         const backup = await fetch("/__forms.html", {
           method: "POST",
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -150,6 +158,7 @@ export default function ContactForm() {
       <div className="hp" aria-hidden="true"><label htmlFor="company">Leave empty</label><input id="company" name="company" tabIndex={-1} autoComplete="off" value={values.company} onChange={change} /></div>
       <button className="btn btn-primary btn-lg btn-block" type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : <>Send enquiry <Icon name="arrow" size={18} /></>}</button>
       <div role="status" aria-live="polite" className="form-status">
+        {state === "rejected" && <p className="form-fallback">{serverMsg}</p>}
         {state === "failed" && (
           <p className="form-fallback">Sorry, the form couldn't send right now — your details are safe. <a href={`mailto:${site.email}?subject=${encodeURIComponent("Project enquiry: " + (values.service || "Website"))}&body=${encodeURIComponent(`Name: ${values.name}\nEmail: ${values.email}\nPhone: ${values.phone}\nCompany: ${values.org}\nBudget: ${values.budget}\nTimeline: ${values.timeline}\nCountry: ${values.country}\nPreferred contact: ${values.contactVia}\nWebsite: ${values.website}\n\n${values.details}`)}`}>Click here to send it by email instead</a>.</p>
         )}

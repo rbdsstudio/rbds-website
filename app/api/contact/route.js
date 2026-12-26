@@ -1,12 +1,18 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { services } from "../../../data/site";
 
 export const runtime = "nodejs";
 
 const hits = new Map();
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_HITS = 5;
+const MAX_BODY_BYTES = 20_000;
 const clean = (v, max) => String(v ?? "").trim().slice(0, max);
+// Single-line fields go into email headers (subject, reply-to): strip CR/LF and control characters.
+const line = (v, max) => clean(v, max).replace(/[\r\n\t\u0000-\u001f\u007f]+/g, " ");
+// Only real service names (as offered in the form) are accepted.
+const SERVICE_NAMES = new Set([...services.filter((s) => s.status !== "coming").map((s) => s.title), "Not sure yet"]);
 
 function limited(ip) {
   const now = Date.now();
@@ -44,18 +50,30 @@ async function notify(m) {
 }
 
 export async function POST(request) {
+  const length = Number(request.headers.get("content-length") || 0);
+  if (length > MAX_BODY_BYTES) return NextResponse.json({ error: "Message is too long." }, { status: 413 });
+
   let body;
-  try { body = await request.json(); } catch { return NextResponse.json({ error: "Invalid request." }, { status: 400 }); }
+  try {
+    const raw = await request.text();
+    if (raw.length > MAX_BODY_BYTES) return NextResponse.json({ error: "Message is too long." }, { status: 413 });
+    body = JSON.parse(raw);
+  } catch { return NextResponse.json({ error: "Invalid request." }, { status: 400 }); }
 
-  // Bots fill the hidden field or submit instantly. Report success so they don't retry.
-  if (body.company || Date.now() - Number(body.startedAt || 0) < 2500) return NextResponse.json({ ok: true });
+  if (!body || typeof body !== "object") return NextResponse.json({ error: "Invalid request." }, { status: 400 });
 
-  const ip = (request.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim();
+  // Only bots fill the hidden "company" field: drop silently so they don't retry.
+  if (body.company) return NextResponse.json({ ok: true });
+  // A very fast submit can be a person using autofill, so never fake success here: ask them to resend.
+  if (Date.now() - Number(body.startedAt || 0) < 2500) return NextResponse.json({ error: "That was quick. Please wait a moment and press Send again." }, { status: 400 });
+
+  // Netlify sets x-nf-client-connection-ip itself; x-forwarded-for can be supplied by the client.
+  const ip = (request.headers.get("x-nf-client-connection-ip") || request.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim();
   if (limited(ip)) return NextResponse.json({ error: "Too many messages. Try again in 10 minutes." }, { status: 429 });
 
   const src = clean(body.source, 200);
-  const message = { name: clean(body.name, 100), email: clean(body.email, 200), service: clean(body.service, 100), details: clean(body.details, 5000) + (src ? `\n\nLead source: ${src}` : "") };
-  if (!message.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(message.email) || !message.service || message.details.length < 10) {
+  const message = { name: line(body.name, 100), email: line(body.email, 200), service: line(body.service, 100), details: clean(body.details, 5000) + (src ? `\n\nLead source: ${src}` : "") };
+  if (!message.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(message.email) || !SERVICE_NAMES.has(message.service) || message.details.length < 10) {
     return NextResponse.json({ error: "Check the form and try again." }, { status: 400 });
   }
 

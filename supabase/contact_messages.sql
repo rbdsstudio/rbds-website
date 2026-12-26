@@ -10,3 +10,8 @@ create table if not exists public.contact_messages (
 alter table public.contact_messages enable row level security;
 drop policy if exists "Anyone can send a message" on public.contact_messages;
 create policy "Anyone can send a message" on public.contact_messages for insert to anon with check (true);
+
+-- Defence in depth: the API already trims these lengths; the database enforces them too.
+alter table public.contact_messages drop constraint if exists contact_messages_lengths;
+alter table public.contact_messages add constraint contact_messages_lengths
+  check (char_length(name) <= 100 and char_length(email) <= 200 and char_length(service) <= 100 and char_length(details) <= 5300);

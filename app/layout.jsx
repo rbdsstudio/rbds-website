@@ -14,7 +14,18 @@ import { site, services, liveStudioSocial } from "../data/site";
 const title = `${site.brand} | Web Development, SEO & Automation in Bhubaneswar`;
 const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
+// Search engine ownership tags. Set these in the hosting dashboard (Environment variables), then redeploy:
+// NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION = the content="..." value from Google Search Console (HTML tag method)
+// NEXT_PUBLIC_BING_SITE_VERIFICATION   = the content="..." value from Bing Webmaster Tools (meta tag method)
+const verification = {
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : {}),
+  ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } } : {}),
+};
+
+const isPreview = !!process.env.CONTEXT && process.env.CONTEXT !== "production"; // Netlify deploy previews
+
 export const metadata = {
+  ...(Object.keys(verification).length ? { verification } : {}),
   metadataBase: new URL(site.url),
   title: { default: title, template: `%s | ${site.brand}` },
   description: site.description,
@@ -23,7 +34,7 @@ export const metadata = {
   creator: site.founder,
   openGraph: { title, description: site.description, url: site.url, siteName: site.brand, type: "website", locale: "en_IN" },
   twitter: { card: "summary_large_image", title, description: site.description },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  robots: isPreview ? { index: false, follow: false } : { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   formatDetection: { telephone: false },
   alternates: { canonical: "/", types: { "application/rss+xml": [{ url: "/feed.xml", title: `${site.brand} — Insights` }] } },
   ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } } : {}),

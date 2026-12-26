@@ -5,7 +5,7 @@ import AutoVideo from "./AutoVideo";
 import { site, statusLabel, testimonials, SHOW_SAMPLES, priceOf } from "../data/site";
 
 export function JsonLd({ data }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
 }
 
 export function Eyebrow({ children, light = false }) {
