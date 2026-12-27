@@ -75,7 +75,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en-IN" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}` }} />
+        {/* Netlify's edge inserts a promotional HTML comment and a line break into <head> on every response, which
+            React cannot hydrate (error #418). Remove comment and blank text nodes from <head> before React starts. */}
+        <script dangerouslySetInnerHTML={{ __html: `try{for(var n=document.head.firstChild,x;n;n=x){x=n.nextSibling;if(n.nodeType===8||(n.nodeType===3&&!n.nodeValue.trim()))n.parentNode.removeChild(n)}}catch(e){}try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}` }} />
       </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>

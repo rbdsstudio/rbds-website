@@ -23,7 +23,7 @@ export default function MobileBar() {
       ? <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="btn btn-ghost"><Icon name="phone" size={16} /> Call</a>
       : <a href={`mailto:${site.email}`} className="btn btn-ghost"><Icon name="mail" size={16} /> Email</a>;
   return (
-    <div className={`mbar ${show ? "show" : ""}`} inert={show ? undefined : ""}>
+    <div className={`mbar ${show ? "show" : ""}`} inert={!show}>
       {second}
       <Link href="/contact" className="btn btn-primary" tabIndex={show ? 0 : -1}>Free quote <Icon name="arrow" size={16} /></Link>
     </div>
